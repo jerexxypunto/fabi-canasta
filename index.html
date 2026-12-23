@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="robots" content="noindex,nofollow" />
+  <meta name="theme-color" content="#19532B" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; script-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none';"
+  />
+  <title>Canasta Vital</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div>
+        <h1>Canasta Vital</h1>
+        <p id="fecha"></p>
+        <div class="header-badges" id="header-badges"></div>
+      </div>
+      <button type="button" class="g sm" id="btn-top-cfg" aria-label="Ir a ajustes y respaldo">Ajustes</button>
+    </div>
+  </header>
+
+  <main>
+    <div id="storage-alert" class="alert bad" hidden role="alert"></div>
+
+    <!-- ==================== 0. HOY (INICIO) ==================== -->
+    <section id="v-hoy">
+      <div class="card">
+        <h2>Resumen de Hoy</h2>
+        <div class="grid-2" id="hoy-kpis"></div>
+        <div id="hoy-chart"></div>
+        <div class="row" style="margin-top:10px;">
+          <button type="button" class="c" id="btn-hoy-new-order">+ Nuevo pedido</button>
+          <button type="button" class="g" id="btn-hoy-go-inf">Ver informe completo</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Cobros pendientes</h2>
+        <div id="hoy-pending"></div>
+      </div>
+
+      <div class="card">
+        <h2>Pedidos por entregar</h2>
+        <div id="hoy-deliveries"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 1. PEDIDOS ==================== -->
+    <section id="v-ped" hidden>
+      <div id="fe" class="chips"></div>
+      <div id="fp" class="chips"></div>
+      <div id="pl"></div>
+    </section>
+
+    <!-- ==================== 2. CATÃLOGO ==================== -->
+    <section id="v-cat" hidden>
+      <div class="card">
+        <h2>Calculadora y nuevo producto</h2>
+        <div class="row">
+          <div style="max-width:95px;"><label for="pe">Emoji</label><input id="pe" value="ðŸ¥¬" maxlength="4" /></div>
+          <div style="flex:3;"><label for="pn">Nombre</label><input id="pn" placeholder="Ej: Tomate" /></div>
+        </div>
+        <div class="row">
+          <div><label for="pc">CategorÃ­a</label><select id="pc"></select></div>
+          <div>
+            <label for="pu">Unidad base</label>
+            <select id="pu">
+              <option value="kg">kg</option>
+              <option value="un">unidad</option>
+              <option value="pack">pack</option>
+              <option value="b30">bandeja 30</option>
+              <option value="b12">bandeja 12</option>
+            </select>
+          </div>
+        </div>
+        <div class="row">
+          <div><label for="cc">Costo caja / lote ($)</label><input id="cc" type="number" inputmode="decimal" /></div>
+          <div><label for="cr">Unidades que trae</label><input id="cr" type="number" inputmode="decimal" value="1" /></div>
+        </div>
+        <div class="row">
+          <div><label for="cm">Merma %</label><input id="cm" type="number" inputmode="decimal" value="5" /></div>
+          <div><label for="co">Otros costos c/u ($)</label><input id="co" type="number" inputmode="decimal" value="0" /></div>
+        </div>
+        <div class="row">
+          <div><label for="cg">Margen deseado %</label><input id="cg" type="number" inputmode="decimal" value="30" /></div>
+          <div>
+            <label for="cx">Redondear a</label>
+            <select id="cx">
+              <option value="990">â€¦990</option>
+              <option value="500">$500</option>
+            </select>
+          </div>
+        </div>
+        <div id="res" class="alert ok">Escribe el costo para calcular.</div>
+        <label for="pp">Precio de venta ($)</label>
+        <div class="row">
+          <input id="pp" type="number" inputmode="decimal" />
+          <button type="button" class="s" id="btn-use-sug">Usar sugerido</button>
+        </div>
+        <div class="row" style="margin-top:10px;">
+          <button type="button" class="k" id="btn-save-prod">Guardar en catÃ¡logo</button>
+          <button type="button" class="g" id="btn-clear-prod">Limpiar</button>
+        </div>
+      </div>
+
+      <div id="cf" class="chips"></div>
+      <div id="cl" class="grid-cat"></div>
+
+      <div class="card">
+        <h2>Compartir precios</h2>
+        <div class="row">
+          <button type="button" class="s" id="btn-copy-cat">Copiar texto</button>
+          <button type="button" class="k" id="btn-story-cat">Imagen para historia</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. STOCK ==================== -->
+    <section id="v-stk" hidden>
+      <div class="card">
+        <h2>Buscar y filtrar stock</h2>
+        <input id="stk-q" placeholder="Buscar producto..." />
+        <div id="stk-f" class="chips" style="margin-top:8px;"></div>
+      </div>
+      <div id="sa"></div>
+      <div id="sl"></div>
+    </section>
+
+    <!-- ==================== 4. INFORME ==================== -->
+    <section id="v-inf" hidden>
+      <div class="chips">
+        <button type="button" class="chip on" id="p-hoy">Hoy</button>
+        <button type="button" class="chip" id="p-mes">Este mes</button>
+      </div>
+      <div class="grid-inf">
+        <div>
+          <div id="ib"></div>
+          <div class="card">
+            <h2>Registrar compra o gasto</h2>
+            <div class="row">
+              <div>
+                <label for="gt">Tipo</label>
+                <select id="gt">
+                  <option>MercaderÃ­a</option>
+                  <option>PetrÃ³leo</option>
+                  <option>MantenciÃ³n</option>
+                  <option>Otros</option>
+                </select>
+              </div>
+              <div><label for="gm">Monto ($)</label><input id="gm" type="number" inputmode="decimal" /></div>
+            </div>
+            <label for="gp">Si es mercaderÃ­a, suma al stock de:</label>
+            <div class="row">
+              <select id="gp"></select>
+              <input id="gq" type="number" inputmode="decimal" placeholder="Cantidad" />
+            </div>
+            <label for="gn">Nota (opcional)</label>
+            <input id="gn" />
+            <button type="button" style="margin-top:10px;width:100%;" id="btn-add-exp">Guardar registro</button>
+          </div>
+          <div id="ig"></div>
+        </div>
+
+        <div class="card" id="cfg-card">
+          <h2>Ajustes y respaldo</h2>
+          <label for="sb">Datos de transferencia (solo en este equipo)</label>
+          <textarea id="sb" rows="3" placeholder="Banco, tipo de cuenta, RUT, titular"></textarea>
+          <div class="row">
+            <div><label for="su">Alerta stock bajo desde</label><input id="su" type="number" min="0" /></div>
+          </div>
+          <div class="row">
+            <div><label for="s1">Sueldo %</label><input id="s1" type="number" min="0" max="100" /></div>
+            <div><label for="s2">Ahorro %</label><input id="s2" type="number" min="0" max="100" /></div>
+            <div><label for="s3">Crecer %</label><input id="s3" type="number" min="0" max="100" /></div>
+          </div>
+          <div id="pct-status" class="alert ok">Porcentajes: 100%</div>
+          <label style="display:flex;align-items:center;gap:8px;font-weight:600;cursor:pointer;">
+            <input type="checkbox" id="inc-bank" style="width:20px;min-height:20px;" />
+            Incluir datos bancarios en el respaldo JSON
+          </label>
+          <div class="row" style="margin-top:10px;">
+            <button type="button" class="g" id="btn-export">Exportar respaldo</button>
+            <button type="button" class="g" id="btn-import">Restaurar archivo</button>
+          </div>
+          <input id="fi" type="file" accept=".json,application/json" hidden />
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <button type="button" class="fab" id="fab-new-order" aria-label="Nuevo pedido">+</button>
+
+  <nav aria-label="NavegaciÃ³n principal">
+    <button type="button" id="n-hoy" class="on" data-tab="hoy"><span>â˜€ï¸</span>Hoy</button>
+    <button type="button" id="n-ped" data-tab="ped"><span>ðŸ§¾</span>Pedidos</button>
+    <button type="button" id="n-cat" data-tab="cat"><span>ðŸ¥¬</span>CatÃ¡logo</button>
+    <button type="button" id="n-stk" data-tab="stk"><span>ðŸ“¦</span>Stock</button>
+    <button type="button" id="n-inf" data-tab="inf"><span>ðŸ“Š</span>Informe</button>
+  </nav>
+
+  <!-- Modal Pedido -->
+  <div id="sh" hidden role="dialog" aria-modal="true" aria-labelledby="sh-title">
+    <div class="card">
+      <h2 id="sh-title">Pedido</h2>
+      <div class="row">
+        <div><label for="oc">Cliente</label><input id="oc" /></div>
+        <div><label for="ot">TelÃ©fono (opcional)</label><input id="ot" type="tel" inputmode="tel" /></div>
+      </div>
+      <div class="row">
+        <div>
+          <label for="op">Pago</label>
+          <select id="op">
+            <option value="ef">Efectivo</option>
+            <option value="tr">Transferencia</option>
+            <option value="ta">Tarjeta</option>
+          </select>
+        </div>
+        <div>
+          <label for="opd">Estado pago</label>
+          <select id="opd"><option value="0">Pendiente</option><option value="1">Pagado</option></select>
+        </div>
+        <div>
+          <label for="oe">Entrega</label>
+          <select id="oe"><option value="0">Por entregar</option><option value="1">Entregado</option></select>
+        </div>
+      </div>
+      <label for="on">Nota (opcional)</label>
+      <input id="on" />
+
+      <div class="card" style="background:var(--cream);margin-top:12px;">
+        <label for="lp">Producto</label>
+        <select id="lp"></select>
+        <div id="lp-stock-hint" class="mut" style="margin-top:4px;"></div>
+        <input id="lo" placeholder="Nombre del producto fuera del catÃ¡logo" hidden style="margin-top:6px;" />
+        <div class="row">
+          <div><label for="lq">Cantidad</label><input id="lq" type="number" inputmode="decimal" /></div>
+          <div><label for="lt">Monto ($)</label><input id="lt" type="number" inputmode="decimal" /></div>
+        </div>
+        <button type="button" class="k" style="width:100%;margin-top:10px;" id="btn-add-line">Agregar este producto</button>
+      </div>
+
+      <div id="li"></div>
+      <div class="row" style="margin-top:12px;">
+        <button type="button" id="btn-save-order">Registrar pedido</button>
+        <button type="button" class="s" id="btn-save-send">Registrar y WhatsApp</button>
+      </div>
+      <button type="button" class="g" style="width:100%;margin-top:8px;" id="btn-close-sh">Cerrar</button>
+    </div>
+  </div>
+
+  <div id="toast" role="status"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
