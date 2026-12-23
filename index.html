@@ -57,16 +57,16 @@
       <div id="pl"></div>
     </section>
 
-    <!-- ==================== 2. CATÃLOGO ==================== -->
+    <!-- ==================== 2. CATÁLOGO ==================== -->
     <section id="v-cat" hidden>
       <div class="card">
         <h2>Calculadora y nuevo producto</h2>
         <div class="row">
-          <div style="max-width:95px;"><label for="pe">Emoji</label><input id="pe" value="ðŸ¥¬" maxlength="4" /></div>
+          <div style="max-width:95px;"><label for="pe">Emoji</label><input id="pe" value="🥬" maxlength="4" /></div>
           <div style="flex:3;"><label for="pn">Nombre</label><input id="pn" placeholder="Ej: Tomate" /></div>
         </div>
         <div class="row">
-          <div><label for="pc">CategorÃ­a</label><select id="pc"></select></div>
+          <div><label for="pc">Categoría</label><select id="pc"></select></div>
           <div>
             <label for="pu">Unidad base</label>
             <select id="pu">
@@ -91,7 +91,7 @@
           <div>
             <label for="cx">Redondear a</label>
             <select id="cx">
-              <option value="990">â€¦990</option>
+              <option value="990">…990</option>
               <option value="500">$500</option>
             </select>
           </div>
@@ -103,7 +103,7 @@
           <button type="button" class="s" id="btn-use-sug">Usar sugerido</button>
         </div>
         <div class="row" style="margin-top:10px;">
-          <button type="button" class="k" id="btn-save-prod">Guardar en catÃ¡logo</button>
+          <button type="button" class="k" id="btn-save-prod">Guardar en catálogo</button>
           <button type="button" class="g" id="btn-clear-prod">Limpiar</button>
         </div>
       </div>
@@ -146,15 +146,15 @@
               <div>
                 <label for="gt">Tipo</label>
                 <select id="gt">
-                  <option>MercaderÃ­a</option>
-                  <option>PetrÃ³leo</option>
-                  <option>MantenciÃ³n</option>
+                  <option>Mercadería</option>
+                  <option>Petróleo</option>
+                  <option>Mantención</option>
                   <option>Otros</option>
                 </select>
               </div>
               <div><label for="gm">Monto ($)</label><input id="gm" type="number" inputmode="decimal" /></div>
             </div>
-            <label for="gp">Si es mercaderÃ­a, suma al stock de:</label>
+            <label for="gp">Si es mercadería, suma al stock de:</label>
             <div class="row">
               <select id="gp"></select>
               <input id="gq" type="number" inputmode="decimal" placeholder="Cantidad" />
@@ -195,7 +195,7 @@
 
   <button type="button" class="fab" id="fab-new-order" aria-label="Nuevo pedido">+</button>
 
-   <nav aria-label="Navegación principal">
+  <nav aria-label="Navegación principal">
     <button type="button" id="n-hoy" class="on" data-tab="hoy"><span>☀️</span>Hoy</button>
     <button type="button" id="n-ped" data-tab="ped"><span>🧾</span>Pedidos</button>
     <button type="button" id="n-cat" data-tab="cat"><span>🥬</span>Catálogo</button>
@@ -209,7 +209,7 @@
       <h2 id="sh-title">Pedido</h2>
       <div class="row">
         <div><label for="oc">Cliente</label><input id="oc" /></div>
-        <div><label for="ot">Teléfonos (opcional)</label><input id="ot" type="tel" inputmode="tel" /></div>
+        <div><label for="ot">Teléfono (opcional)</label><input id="ot" type="tel" inputmode="tel" /></div>
       </div>
       <div class="row">
         <div>
@@ -236,7 +236,7 @@
         <label for="lp">Producto</label>
         <select id="lp"></select>
         <div id="lp-stock-hint" class="mut" style="margin-top:4px;"></div>
-        <input id="lo" placeholder="Nombre del producto fuera del catÃ¡logo" hidden style="margin-top:6px;" />
+        <input id="lo" placeholder="Nombre del producto fuera del catálogo" hidden style="margin-top:6px;" />
         <div class="row">
           <div><label for="lq">Cantidad</label><input id="lq" type="number" inputmode="decimal" /></div>
           <div><label for="lt">Monto ($)</label><input id="lt" type="number" inputmode="decimal" /></div>
